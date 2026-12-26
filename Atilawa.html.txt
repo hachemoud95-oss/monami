@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17212b">
+<title>استوديو التلاوة القرآنية — تعدد المحاولات والمراجعة</title>
+<style>
+:root{
+  --bg:#0f171f;--panel:#17242f;--panel2:#20313f;--line:#324656;
+  --text:#eef4f6;--muted:#a6b7c2;--gold:#d9b86c;--green:#7fd1a6;
+  --red:#e68a8a;--blue:#8ab8e0;--radius:16px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:radial-gradient(circle at top,#1c2d3a 0%,#101820 55%,#0b1117 100%);
+  color:var(--text);
+  font-family:"Amiri","Scheherazade New",Tahoma,Arial,sans-serif;
+  line-height:1.65;
+}
+header{
+  padding:18px clamp(16px,4vw,44px);
+  border-bottom:1px solid var(--line);
+  background:rgba(15,23,31,.88);
+  position:sticky;top:0;z-index:10;
+  backdrop-filter:blur(12px);
+}
+.head{
+  max-width:1400px;margin:auto;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+}
+h1{font-size:clamp(22px,3vw,30px);margin:0;color:var(--gold)}
+.sub{color:var(--muted);font-size:13px;font-family:Tahoma,Arial,sans-serif}
+.head-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.badge{
+  border:1px solid #857042;color:var(--gold);
+  padding:6px 12px;border-radius:99px;font-size:12px;
+  font-family:Tahoma,Arial,sans-serif;
+}
+main{max-width:1400px;margin:22px auto;padding:0 18px 48px}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(310px,.85fr);gap:18px}
+.panel{
+  background:linear-gradient(165deg,var(--panel),#131e27);
+  border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px;box-shadow:0 14px 34px rgba(0,0,0,.25);min-width:0;
+}
+.panel h2{font-size:19px;margin:0 0 14px;color:var(--gold)}
+.panel h3{font-size:15px;margin:18px 0 8px;font-family:Tahoma,Arial,sans-serif}
+.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+label{
+  display:block;color:var(--muted);font-size:12px;margin-bottom:5px;
+  font-family:Tahoma,Arial,sans-serif;
+}
+select,input,textarea,button{font-family:Tahoma,Arial,sans-serif}
+select,input[type=text],textarea{
+  width:100%;background:#0c151c;color:var(--text);
+  border:1px solid var(--line);border-radius:10px;padding:10px;outline:none;
+  transition:border-color .15s ease;
+}
+select:focus,input:focus,textarea:focus{border-color:var(--gold)}
+textarea#quranText{
+  min-height:155px;resize:vertical;
+  font-family:"Amiri","Scheherazade New",Tahoma,serif;
+  font-size:25px;line-height:2.15;
+}
+.verse-tools{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:10px;margin:12px 0 7px;flex-wrap:wrap;
+}
+.small{font-size:12px;color:var(--muted);font-family:Tahoma,Arial,sans-serif}
+button{
+  border:1px solid var(--line);border-radius:10px;padding:9px 13px;
+  background:var(--panel2);color:var(--text);cursor:pointer;font-size:13px;
+  transition:border-color .15s ease,transform .08s ease,background .15s ease;
+}
+button:hover:not(:disabled){border-color:var(--gold)}
+button:active:not(:disabled){transform:translateY(1px)}
+button.primary{background:#7d6637;border-color:#b29452;color:#fff}
+button.accent{background:#24445c;border-color:#5388b0;color:#eef6fc}
+button.danger{background:#2a1b1e;border-color:#68383e;color:#f1b0b0}
+button:disabled{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+audio{width:100%;margin-top:12px}
+canvas{
+  width:100%;height:132px;background:#0a1218;
+  border:1px solid var(--line);border-radius:12px;display:block;margin-top:12px;
+}
+.meter-wrap{margin-top:8px;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted)}
+.meter-bar{flex:1;height:7px;background:#0b1319;border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.meter-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--green),var(--gold),var(--red));transition:width .08s linear}
+.status{margin-top:9px;color:var(--muted);font-size:13px;min-height:24px}
+.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.stat{background:#0d171f;border:1px solid var(--line);padding:11px;border-radius:12px}
+.stat b{display:block;color:var(--gold);font-size:18px;font-family:Tahoma,Arial,sans-serif}
+.stat span{font-size:11px;color:var(--muted);font-family:Tahoma,Arial,sans-serif}
+.checklist{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.check{
+  display:flex;align-items:center;gap:8px;background:#0d171f;
+  padding:9px;border-radius:9px;font-size:13px;cursor:pointer;
+}
+.check input{accent-color:var(--gold);cursor:pointer}
+.takes-box,.markers{
+  margin-top:12px;max-height:210px;overflow:auto;
+  display:flex;flex-direction:column;gap:7px;
+}
+.take-item,.marker-item{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+  background:#0c151c;border:1px solid var(--line);border-radius:10px;
+  padding:8px 10px;font-size:12px;
+}
+.take-item.active{border-color:var(--gold);background:#15222c}
+.take-meta,.marker-info{display:flex;align-items:center;gap:8px;flex:1;min-width:180px;flex-wrap:wrap}
+.take-title{color:var(--gold);font-weight:bold}
+.marker-time{
+  color:var(--gold);font-weight:bold;background:#192632;
+  border:1px solid #495d6e;border-radius:7px;padding:3px 8px;
+}
+.item-actions,.marker-actions{display:flex;gap:5px}
+.item-actions button,.marker-actions button{padding:4px 8px;font-size:11px}
+.note{
+  border-right:3px solid var(--gold);padding:9px 12px;
+  background:rgba(217,184,108,.08);color:#dce4e8;
+  border-radius:7px;font-size:13px;margin-top:13px;
+}
+.report{width:100%;min-height:120px;font-size:14px}
+footer{
+  max-width:1400px;margin:0 auto;padding:0 18px 32px;
+  color:var(--muted);font-size:12px;font-family:Tahoma,Arial,sans-serif;
+}
+.hidden{display:none!important}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){
+  .controls,.checklist{grid-template-columns:1fr}
+  .head{align-items:flex-start;flex-direction:column}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="head">
+    <div>
+      <h1>استوديو التلاوة القرآنية</h1>
+      <div class="sub">النص • الرواية • التجويد • تعدد المحاولات • العلامات الزمنية • وضع المقرئ</div>
+    </div>
+    <div class="head-actions">
+      <span class="badge" id="storageBadge">حفظ تلقائي محلي</span>
+      <button id="importJsonBtn" class="accent" type="button">استيراد جلسة JSON</button>
+      <input id="importJsonInput" type="file" accept="application/json,.json" class="hidden">
+      <button id="resetSession" class="danger" type="button">جلسة جديدة</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="grid">
+    <section class="panel">
+      <h2>1. إعداد جلسة التلاوة</h2>
+      <div class="controls">
+        <div>
+          <label for="riwaya">الرواية</label>
+          <select id="riwaya">
+            <option value="ورش عن نافع">ورش عن نافع</option>
+            <option value="حفص عن عاصم" selected>حفص عن عاصم</option>
+            <option value="قالون عن نافع">قالون عن نافع</option>
+            <option value="شعبة عن عاصم">شعبة عن عاصم</option>
+            <option value="رواية أخرى">رواية أخرى</option>
+          </select>
+        </div>
+        <div>
+          <label for="tariq">الطريق / الوجه</label>
+          <input id="tariq" type="text" value="الشاطبية" placeholder="مثال: الأزرق / الشاطبية">
+        </div>
+        <div>
+          <label for="surah">السورة</label>
+          <input id="surah" type="text" placeholder="مثال: البقرة">
+        </div>
+        <div>
+          <label for="ayah">رقم الآية / المقطع</label>
+          <input id="ayah" type="text" placeholder="مثال: 1–5">
+        </div>
+        <div>
+          <label for="pace">سرعة القراءة المستهدفة</label>
+          <select id="pace">
+            <option>تحقيق</option>
+            <option selected>تدوير</option>
+            <option>حدر</option>
+          </select>
+        </div>
+        <div>
+          <label for="maqam">المسار اللحني (اختياري)</label>
+          <select id="maqam">
+            <option>غير محدد</option>
+            <option>بياتي</option>
+            <option>رست</option>
+            <option>حجاز</option>
+            <option>صبا</option>
+            <option>نهاوند</option>
+            <option>سيكا</option>
+            <option>عجم</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="verse-tools">
+        <label style="margin:0" for="quranText">النص القرآني المرجعي — أدخل النص مضبوطاً من مصحف موثوق</label>
+        <span class="small" id="wordCount">0 كلمة</span>
+      </div>
+      <textarea id="quranText" placeholder="الصق الآية أو المقطع القرآني هنا..."></textarea>
+
+      <div class="btnrow">
+        <button id="clearText" type="button">مسح النص</button>
+        <button id="copyText" type="button">نسخ النص</button>
+      </div>
+
+      <div class="note">
+        تنبيه: النص المدخل مرجع للمقارنة والمراجعة اليدوية؛ راجع مصحفاً معتمداً للتحقق من الرسم والضبط.
+      </div>
+    </section>
+
+    <aside class="panel">
+      <h2>2. لوحة الجلسة</h2>
+      <div class="statgrid">
+        <div class="stat"><b id="duration">00:00</b><span>مدة التسجيل النشط</span></div>
+        <div class="stat"><b id="takesCount">0</b><span>عدد المحاولات</span></div>
+        <div class="stat"><b id="audioState">جاهز</b><span>حالة الصوت</span></div>
+        <div class="stat"><b id="sessionState">محفوظة محلياً</b><span>حالة الجلسة</span></div>
+      </div>
+
+      <h3>مؤشرات المراجعة البشرية</h3>
+      <div class="checklist" id="checklist">
+        <label class="check"><input type="checkbox"> مطابقة الكلمات</label>
+        <label class="check"><input type="checkbox"> مخارج الحروف</label>
+        <label class="check"><input type="checkbox"> صفات الحروف</label>
+        <label class="check"><input type="checkbox"> أحكام التجويد</label>
+        <label class="check"><input type="checkbox"> مقادير المدود</label>
+        <label class="check"><input type="checkbox"> الغنة</label>
+        <label class="check"><input type="checkbox"> الوقف والابتداء</label>
+        <label class="check"><input type="checkbox"> سلامة المعنى</label>
+        <label class="check"><input type="checkbox"> التغني</label>
+        <label class="check"><input type="checkbox"> المقام لا يخل بالأداء</label>
+      </div>
+
+      <div class="note">
+        علامات المراجعة يحددها المستخدم أو المقرئ ولا تمثل تحليلاً آلياً.
+      </div>
+    </aside>
+
+    <section class="panel">
+      <h2>3. استوديو الصوت والمحاولات والعلامات الزمنية</h2>
+      <div class="btnrow">
+        <button class="primary" id="startBtn" type="button">● تسجيل محاولة جديدة</button>
+        <button id="stopBtn" type="button" disabled>■ إيقاف التسجيل</button>
+        <button id="markerBtn" type="button" disabled>+ إضافة علامة زمنية</button>
+        <button id="playBtn" type="button" disabled>▶ تشغيل</button>
+        <button id="pauseBtn" type="button" disabled>Ⅱ إيقاف مؤقت</button>
+      </div>
+
+      <div class="meter-wrap">
+        <span>مستوى الصوت:</span>
+        <div class="meter-bar"><div class="meter-fill" id="meterFill"></div></div>
+        <span id="meterLabel">0%</span>
+      </div>
+
+      <canvas id="visualizer" width="1000" height="170" aria-label="موجة صوتية مباشرة"></canvas>
+      <div class="status" id="status" role="status">اسمح باستخدام الميكروفون لتسجيل محاولة أو استورد ملف JSON لجلسة سابقة.</div>
+      <audio id="player" controls class="hidden"></audio>
+
+      <h3>المحاولات المسجلة في هذه الجلسة</h3>
+      <div class="takes-box" id="takesList">
+        <div class="small">لم تُسجّل أي محاولة بعد. كل تسجيل جديد يُضاف هنا للمقارنة والاختيار.</div>
+      </div>
+
+      <h3>العلامات الزمنية للمحاولة المحددة</h3>
+      <div class="markers" id="markersList"></div>
+
+      <div class="btnrow">
+        <button id="downloadAudio" type="button" disabled>تنزيل المحاولة المحددة</button>
+        <button id="downloadReport" type="button">تنزيل تقرير الجلسة TXT</button>
+        <button id="downloadSession" type="button">تنزيل بيانات الجلسة JSON</button>
+      </div>
+      <div class="small" style="margin-top:8px">
+        ملاحظة: ملفات الصوت الحية تُحفظ في ذاكرة المتصفح الحالية أثناء الجلسة، بينما يُحفظ سجل المحاولات والعلامات والملاحظات تلقائياً في التخزين المحلي.
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>4. المراجعة والتقرير (وضع المقرئ والمراجع)</h2>
+      <label for="review">ملاحظات المقرئ / المستخدم</label>
+      <textarea id="review" class="report" placeholder="مثال: مقارنة المحاولة الأولى بالثانية في مخرج الضاد ومقدار المد..."></textarea>
+
+      <div class="controls" style="margin-top:10px">
+        <div>
+          <label for="result">خلاصة المراجعة</label>
+          <select id="result">
+            <option>لم تتم المراجعة بعد</option>
+            <option>يحتاج إلى تصحيح</option>
+            <option>مقبول بعد المراجعة</option>
+            <option>أحيل إلى مقرئ مختص</option>
+          </select>
+        </div>
+        <div>
+          <label for="reviewer">اسم المراجع (اختياري)</label>
+          <input id="reviewer" type="text" placeholder="اسم المقرئ">
+        </div>
+        <div>
+          <label for="date">تاريخ الجلسة</label>
+          <input id="date" type="text" readonly>
+        </div>
+      </div>
+
+      <div class="note">
+        لا تصدر هذه النسخة حكماً شرعياً أو إجازة قرآنية، ولا تغني عن المشافهة مع مقرئ مجاز.
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  استوديو تعليمي محلي يعمل في المتصفح دون رفع التسجيلات الصوتية إلى خادم خارجي.
+</footer>
+
+<script>
+(() => {
+  const STORAGE_KEY = "quran_recitation_studio_v4";
+  const $ = id => document.getElementById(id);
+  const canvas = $("visualizer");
+  const ctx = canvas.getContext("2d");
+
+  let mediaRecorder = null, chunks = [], stream = null;
+  let audioContext = null, analyser = null, source = null;
+  let raf = null, startedAt = 0, elapsedBefore = 0, timer = null;
+  let mimeType = "";
+
+  // Each take: { id, title, createdAt, duration, mimeType, blob, audioUrl, markers: [{ time, seconds, label }] }
+  let takes = [];
+  let activeTakeId = null;
+
+  const supportedType = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"]
+    .find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t));
+
+  $("date").value = new Date().toLocaleString("ar");
+
+  const setStatus = msg => { $("status").textContent = msg; };
+
+  function fmt(ms) {
+    const s = Math.max(0, Math.floor(ms / 1000));
+    return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+  }
+
+  function parseTimeToSeconds(timeStr) {
+    if (typeof timeStr !== "string") return 0;
+    const parts = timeStr.trim().split(":").map(Number);
+    if (parts.length === 2 && parts.every(n => !Number.isNaN(n))) return parts[0] * 60 + parts[1];
+    if (parts.length === 3 && parts.every(n => !Number.isNaN(n))) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+    return 0;
+  }
+
+  const currentElapsedMs = () => elapsedBefore + (startedAt ? Date.now() - startedAt : 0);
+  const getActiveTake = () => takes.find(t => t.id === activeTakeId) || null;
+
+  function updateWordCount() {
+    const words = $("quranText").value.trim().split(/\s+/).filter(Boolean);
+    $("wordCount").textContent = `${words.length} ${words.length === 1 ? "كلمة" : "كلمات"}`;
+  }
+
+  function updateStatsSummary() {
+    $("takesCount").textContent = String(takes.length);
+    const active = getActiveTake();
+    const hasAudio = Boolean(active && active.audioUrl);
+    $("downloadAudio").disabled = !hasAudio;
+    $("playBtn").disabled = !hasAudio;
+    $("pauseBtn").disabled = !hasAudio;
+  }
+
+  function drawIdle() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.strokeStyle = "#324656";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(0, canvas.height / 2);
+    ctx.lineTo(canvas.width, canvas.height / 2);
+    ctx.stroke();
+    $("meterFill").style.width = "0%";
+    $("meterLabel").textContent = "0%";
+  }
+
+  function visualize() {
+    if (!analyser) return;
+    const data = new Uint8Array(analyser.fftSize);
+    analyser.getByteTimeDomainData(data);
+
+    let sumSq = 0;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = "#d9b86c";
+    ctx.beginPath();
+
+    const step = canvas.width / data.length;
+    for (let i = 0; i < data.length; i++) {
+      const norm = (data[i] - 128) / 128;
+      sumSq += norm * norm;
+      const y = (data[i] / 255) * canvas.height;
+      if (i === 0) ctx.moveTo(0, y);
+      else ctx.lineTo(i * step, y);
+    }
+    ctx.stroke();
+
+    const rms = Math.min(1, Math.sqrt(sumSq / data.length) * 3.2);
+    const pct = Math.round(rms * 100);
+    $("meterFill").style.width = `${pct}%`;
+    $("meterLabel").textContent = `${pct}%`;
+
+    raf = requestAnimationFrame(visualize);
+  }
+
+  function cleanupAudioGraph() {
+    if (raf) cancelAnimationFrame(raf);
+    raf = null;
+    stream?.getTracks().forEach(t => t.stop());
+    stream = null;
+    source?.disconnect();
+    source = null;
+    analyser = null;
+    if (audioContext && audioContext.state !== "closed") {
+      audioContext.close().catch(() => {});
+    }
+    audioContext = null;
+    drawIdle();
+  }
+
+  function updateTimer() {
+    $("duration").textContent = fmt(currentElapsedMs());
+  }
+
+  function selectTake(takeId, { autoPlay = false } = {}) {
+    const take = takes.find(t => t.id === takeId);
+    if (!take) return;
+    activeTakeId = take.id;
+    $("duration").textContent = take.duration || "00:00";
+
+    const player = $("player");
+    if (take.audioUrl) {
+      player.src = take.audioUrl;
+      player.classList.remove("hidden");
+      if (autoPlay) player.play().catch(() => {});
+    } else {
+      player.pause();
+      player.removeAttribute("src");
+      player.classList.add("hidden");
+    }
+
+    updateStatsSummary();
+    renderTakes();
+    renderMarkers();
+    saveToStorage();
+  }
+
+  function renameTake(takeId) {
+    const take = takes.find(t => t.id === takeId);
+    if (!take) return;
+    const nextTitle = prompt("تسمية المحاولة:", take.title);
+    if (nextTitle === null) return;
+    take.title = nextTitle.trim() || take.title;
+    renderTakes();
+    saveToStorage();
+  }
+
+  function deleteTake(takeId) {
+    const idx = takes.findIndex(t => t.id === takeId);
+    if (idx === -1) return;
+    const removed = takes[idx];
+    if (removed.audioUrl) URL.revokeObjectURL(removed.audioUrl);
+    takes.splice(idx, 1);
+
+    if (activeTakeId === takeId) {
+      activeTakeId = takes[0]?.id || null;
+      if (activeTakeId) {
+        selectTake(activeTakeId);
+      } else {
+        $("player").pause();
+        $("player").removeAttribute("src");
+        $("player").classList.add("hidden");
+        $("duration").textContent = "00:00";
+        renderTakes();
+        renderMarkers();
+        updateStatsSummary();
+        saveToStorage();
+      }
+    } else {
+      renderTakes();
+      updateStatsSummary();
+      saveToStorage();
+    }
+  }
+
+  function renderTakes() {
+    const box = $("takesList");
+    box.innerHTML = "";
+    if (!takes.length) {
+      box.innerHTML = `<div class="small">لم تُسجّل أي محاولة بعد. كل تسجيل جديد يُضاف هنا للمقارنة والاختيار.</div>`;
+      return;
+    }
+
+    takes.forEach(take => {
+      const row = document.createElement("div");
+      row.className = "take-item" + (take.id === activeTakeId ? " active" : "");
+
+      const meta = document.createElement("div");
+      meta.className = "take-meta";
+      const audioTag = take.audioUrl ? "صوت متاح" : "بيانات/علامات فقط";
+      meta.innerHTML = `<span class="take-title">${escapeHtml(take.title)}</span>
+        <span class="small">المدة: ${escapeHtml(take.duration)} • العلامات: ${take.markers.length} • ${audioTag}</span>`;
+
+      const actions = document.createElement("div");
+      actions.className = "item-actions";
+
+      const pickBtn = document.createElement("button");
+      pickBtn.type = "button";
+      pickBtn.textContent = take.id === activeTakeId ? "محددة" : "اختيار وتشغيل";
+      pickBtn.addEventListener("click", () => selectTake(take.id, { autoPlay: Boolean(take.audioUrl) }));
+
+      const renBtn = document.createElement("button");
+      renBtn.type = "button";
+      renBtn.textContent = "تسمية";
+      renBtn.addEventListener("click", () => renameTake(take.id));
+
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.textContent = "حذف";
+      delBtn.addEventListener("click", () => deleteTake(take.id));
+
+      actions.appendChild(pickBtn);
+      actions.appendChild(renBtn);
+      actions.appendChild(delBtn);
+
+      row.appendChild(meta);
+      row.appendChild(actions);
+      box.appendChild(row);
+    });
+  }
+
+  function seekToMarker(marker) {
+    const player = $("player");
+    const sec = typeof marker.seconds === "number" ? marker.seconds : parseTimeToSeconds(marker.time);
+    if (!player.src || player.classList.contains("hidden")) {
+      setStatus(`العلامة عند ${marker.time} (${marker.label}). أرفق أو سجل ملفاً صوتياً لهذه المحاولة للاستماع.`);
+      return;
+    }
+    const applySeek = () => {
+      const maxDur = Number.isFinite(player.duration) && player.duration > 0 ? Math.max(0, player.duration - 0.1) : sec;
+      player.currentTime = Math.min(sec, maxDur);
+      player.play().catch(() => {});
+      setStatus(`تم الانتقال إلى ${marker.time} — ${marker.label}`);
+    };
+    if (player.readyState >= 1) applySeek();
+    else player.addEventListener("loadedmetadata", applySeek, { once: true });
+  }
+
+  function editMarkerNote(idx) {
+    const active = getActiveTake();
+    if (!active || !active.markers[idx]) return;
+    const m = active.markers[idx];
+    const updated = prompt(`تعديل ملاحظة المقرئ عند ${m.time}:`, m.label);
+    if (updated === null) return;
+    m.label = updated.trim() || "علامة زمنية";
+    renderMarkers();
+    saveToStorage();
+    setStatus(`تم تحديث ملاحظة العلامة ${m.time}.`);
+  }
+
+  function renderMarkers() {
+    const container = $("markersList");
+    container.innerHTML = "";
+    const active = getActiveTake();
+    if (!active) {
+      container.innerHTML = `<div class="small">اختر أو سجّل محاولة لعرض وإدارة علاماتها الزمنية.</div>`;
+      return;
+    }
+    if (!active.markers.length) {
+      container.innerHTML = `<div class="small">لا توجد علامات زمنية في ${escapeHtml(active.title)}.</div>`;
+      return;
+    }
+
+    active.markers.forEach((m, idx) => {
+      const row = document.createElement("div");
+      row.className = "marker-item";
+
+      const info = document.createElement("div");
+      info.className = "marker-info";
+
+      const jumpBtn = document.createElement("button");
+      jumpBtn.type = "button";
+      jumpBtn.className = "marker-time";
+      jumpBtn.textContent = `▶ ${m.time}`;
+      jumpBtn.addEventListener("click", () => seekToMarker(m));
+
+      const labelSpan = document.createElement("span");
+      labelSpan.textContent = m.label;
+
+      info.appendChild(jumpBtn);
+      info.appendChild(labelSpan);
+
+      const actions = document.createElement("div");
+      actions.className = "marker-actions";
+
+      const editBtn = document.createElement("button");
+      editBtn.type = "button";
+      editBtn.textContent = "تعليق";
+      editBtn.addEventListener("click", () => editMarkerNote(idx));
+
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.textContent = "حذف";
+      delBtn.addEventListener("click", () => {
+        active.markers.splice(idx, 1);
+        renderTakes();
+        renderMarkers();
+        saveToStorage();
+      });
+
+      actions.appendChild(editBtn);
+      actions.appendChild(delBtn);
+
+      row.appendChild(info);
+      row.appendChild(actions);
+      container.appendChild(row);
+    });
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  function getSessionData() {
+    return {
+      app: "استوديو التلاوة القرآنية",
+      version: "prototype-4",
+      createdAt: new Date().toISOString(),
+      riwaya: $("riwaya").value,
+      tariq: $("tariq").value,
+      surah: $("surah").value,
+      ayah: $("ayah").value,
+      pace: $("pace").value,
+      maqam: $("maqam").value,
+      referenceText: $("quranText").value,
+      review: $("review").value,
+      result: $("result").value,
+      reviewer: $("reviewer").value,
+      activeTakeId,
+      takes: takes.map(t => ({
+        id: t.id,
+        title: t.title,
+        createdAt: t.createdAt,
+        duration: t.duration,
+        mimeType: t.mimeType || "",
+        hasAudioInMemory: Boolean(t.audioUrl),
+        markers: t.markers || []
+      })),
+      checks: [...document.querySelectorAll("#checklist input")].map(x => ({
+        label: x.parentElement.textContent.trim(),
+        checked: x.checked
+      }))
+    };
+  }
+
+  function applySessionData(d, { isImported = false } = {}) {
+    if (!d || typeof d !== "object") return;
+    if (d.riwaya) $("riwaya").value = d.riwaya;
+    if (typeof d.tariq === "string") $("tariq").value = d.tariq;
+    if (typeof d.surah === "string") $("surah").value = d.surah;
+    if (typeof d.ayah === "string") $("ayah").value = d.ayah;
+    if (d.pace) $("pace").value = d.pace;
+    if (d.maqam) $("maqam").value = d.maqam;
+    if (typeof d.referenceText === "string") $("quranText").value = d.referenceText;
+    if (typeof d.review === "string") $("review").value = d.review;
+    if (d.result) $("result").value = d.result;
+    if (typeof d.reviewer === "string") $("reviewer").value = d.reviewer;
+
+    if (Array.isArray(d.takes)) {
+      takes.forEach(t => { if (t.audioUrl) URL.revokeObjectURL(t.audioUrl); });
+      takes = d.takes.map((t, i) => ({
+        id: t.id || `take-${Date.now()}-${i}`,
+        title: String(t.title || `المحاولة ${i + 1}`),
+        createdAt: t.createdAt || new Date().toISOString(),
+        duration: String(t.duration || "00:00"),
+        mimeType: String(t.mimeType || ""),
+        blob: null,
+        audioUrl: null,
+        markers: Array.isArray(t.markers) ? t.markers.map(m => ({
+          time: String(m.time || "00:00"),
+          seconds: typeof m.seconds === "number" ? m.seconds : parseTimeToSeconds(String(m.time || "00:00")),
+          label: String(m.label || "علامة زمنية")
+        })) : []
+      }));
+      activeTakeId = takes.some(t => t.id === d.activeTakeId) ? d.activeTakeId : (takes[0]?.id || null);
+      const active = getActiveTake();
+      $("duration").textContent = active ? active.duration : "00:00";
+    } else if (Array.isArray(d.markers)) {
+      // Backward compatibility with prototype-3 JSON
+      const legacyId = `take-imported-${Date.now()}`;
+      takes = [{
+        id: legacyId,
+        title: "المحاولة 1 (مستوردة)",
+        createdAt: d.createdAt || new Date().toISOString(),
+        duration: String(d.duration || "00:00"),
+        mimeType: "",
+        blob: null,
+        audioUrl: null,
+        markers: d.markers.map(m => ({
+          time: String(m.time || "00:00"),
+          seconds: typeof m.seconds === "number" ? m.seconds : parseTimeToSeconds(String(m.time || "00:00")),
+          label: String(m.label || "علامة زمنية")
+        }))
+      }];
+      activeTakeId = legacyId;
+      $("duration").textContent = takes[0].duration;
+    }
+
+    if (Array.isArray(d.checks)) {
+      const boxes = [...document.querySelectorAll("#checklist input")];
+      d.checks.forEach((c, i) => {
+        if (boxes[i]) boxes[i].checked = Boolean(c.checked);
+      });
+    }
+
+    $("player").pause();
+    $("player").removeAttribute("src");
+    $("player").classList.add("hidden");
+
+    updateWordCount();
+    updateStatsSummary();
+    renderTakes();
+    renderMarkers();
+
+    if (isImported) {
+      $("sessionState").textContent = "مستوردة للمراجعة";
+      saveToStorage();
+      setStatus("تم استيراد بيانات الجلسة بنجاح. يمكنك التنقل بين المحاولات وإضافة ملاحظات المقرئ.");
+    }
+  }
+
+  function saveToStorage() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(getSessionData()));
+      if ($("sessionState").textContent !== "مستوردة للمراجعة") {
+        $("sessionState").textContent = takes.length ? "محفوظة محلياً" : "جاهزة";
+      }
+    } catch (_) {
+      $("sessionState").textContent = "تعذر الحفظ";
+    }
+  }
+
+  function loadFromStorage() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      applySessionData(JSON.parse(raw), { isImported: false });
+    } catch (_) {}
+  }
+
+  async function start() {
+    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
+      setStatus("المتصفح لا يدعم التسجيل الصوتي. جرّب إصداراً حديثاً من Chrome أو Safari أو Edge.");
+      return;
+    }
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+      });
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      audioContext = new AudioCtx();
+      analyser = audioContext.createAnalyser();
+      analyser.fftSize = 2048;
+      source = audioContext.createMediaStreamSource(stream);
+      source.connect(analyser);
+
+      mimeType = supportedType || "";
+      mediaRecorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
+      chunks = [];
+
+      const draftTakeId = `take-${Date.now()}`;
+      const draftTitle = `المحاولة ${takes.length + 1}`;
+      const finalDurationMs = () => elapsedBefore;
+
+      mediaRecorder.ondataavailable = e => {
+        if (e.data && e.data.size > 0) chunks.push(e.data);
+      };
+
+      mediaRecorder.onstop = () => {
+        const type = mediaRecorder.mimeType || "audio/webm";
+        const blob = new Blob(chunks, { type });
+        const audioUrl = URL.createObjectURL(blob);
+        const takeObj = {
+          id: draftTakeId,
+          title: draftTitle,
+          createdAt: new Date().toISOString(),
+          duration: fmt(finalDurationMs()),
+          mimeType: type,
+          blob,
+          audioUrl,
+          markers: []
+        };
+        takes.push(takeObj);
+        selectTake(takeObj.id, { autoPlay: false });
+        $("markerBtn").disabled = true;
+        $("audioState").textContent = "اكتمل";
+        setStatus(`تم حفظ ${draftTitle} (${takeObj.duration}). يمكنك مقارنتها بالمحاولات الأخرى أو تنزيلها.`);
+        cleanupAudioGraph();
+      };
+
+      // Temporarily expose draft take for live marker insertion during recording
+      takes.push({
+        id: draftTakeId,
+        title: draftTitle,
+        createdAt: new Date().toISOString(),
+        duration: "00:00",
+        mimeType: mimeType || "",
+        blob: null,
+        audioUrl: null,
+        markers: [],
+        _recordingDraft: true
+      });
+      activeTakeId = draftTakeId;
+      renderTakes();
+      renderMarkers();
+
+      mediaRecorder.onstop = () => {
+        const draftIdx = takes.findIndex(t => t.id === draftTakeId);
+        const existingMarkers = draftIdx !== -1 ? takes[draftIdx].markers : [];
+        const type = mediaRecorder.mimeType || "audio/webm";
+        const blob = new Blob(chunks, { type });
+        const audioUrl = URL.createObjectURL(blob);
+        const completedTake = {
+          id: draftTakeId,
+          title: draftTitle,
+          createdAt: new Date().toISOString(),
+          duration: fmt(finalDurationMs()),
+          mimeType: type,
+          blob,
+          audioUrl,
+          markers: existingMarkers
+        };
+        if (draftIdx !== -1) takes[draftIdx] = completedTake;
+        else takes.push(completedTake);
+
+        selectTake(completedTake.id, { autoPlay: false });
+        $("markerBtn").disabled = true;
+        $("audioState").textContent = "اكتمل";
+        setStatus(`تم حفظ ${draftTitle} (${completedTake.duration}). يمكنك مقارنتها بالمحاولات الأخرى أو تنزيلها.`);
+        cleanupAudioGraph();
+      };
+
+      mediaRecorder.start(250);
+      startedAt = Date.now();
+      elapsedBefore = 0;
+
+      $("startBtn").disabled = true;
+      $("stopBtn").disabled = false;
+      $("markerBtn").disabled = false;
+      $("playBtn").disabled = true;
+      $("pauseBtn").disabled = true;
+      $("audioState").textContent = "يسجل";
+      $("sessionState").textContent = "قيد التسجيل";
+      setStatus(`جاري تسجيل ${draftTitle}... اقرأ بوضوح ويمكنك إضافة علامات زمنية.`);
+
+      visualize();
+      timer = setInterval(updateTimer, 200);
+    } catch (err) {
+      cleanupAudioGraph();
+      setStatus("تعذر تشغيل الميكروفون: " + (err.message || err));
+    }
+  }
+
+  function stop() {
+    if (startedAt) {
+      elapsedBefore += Date.now() - startedAt;
+      startedAt = 0;
+    }
+    clearInterval(timer);
+    timer = null;
+    updateTimer();
+    $("startBtn").disabled = false;
+    $("stopBtn").disabled = true;
+    if (mediaRecorder && mediaRecorder.state !== "inactive") {
+      mediaRecorder.stop();
+    } else {
+      cleanupAudioGraph();
+    }
+  }
+
+  function addMarker() {
+    const active = getActiveTake();
+    if (!active) return;
+    const ms = currentElapsedMs();
+    const t = fmt(ms);
+    const note = prompt(`إضافة ملاحظة لـ ${active.title} عند الدقيقة ${t} (اختياري):`, "موضع مراجعة") ?? "";
+    active.markers.push({ time: t, seconds: Math.floor(ms / 1000), label: note.trim() || "علامة زمنية" });
+    renderTakes();
+    renderMarkers();
+    saveToStorage();
+  }
+
+  function downloadFile(name, content, type) {
+    const b = new Blob([content], { type });
+    const u = URL.createObjectURL(b);
+    const a = document.createElement("a");
+    a.href = u;
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(u), 1500);
+  }
+
+  function handleImportFile(event) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        applySessionData(JSON.parse(String(reader.result || "{}")), { isImported: true });
+      } catch (_) {
+        setStatus("تعذر قراءة ملف JSON؛ تأكد من أن الملف صالح ومصدّر من استوديو التلاوة.");
+      }
+    };
+    reader.readAsText(file, "utf-8");
+    event.target.value = "";
+  }
+
+  function resetSession() {
+    if (!confirm("هل تريد بدء جلسة جديدة ومسح المحاولات والحقول المحفوظة؟")) return;
+    if (mediaRecorder && mediaRecorder.state !== "inactive") stop();
+    localStorage.removeItem(STORAGE_KEY);
+    takes.forEach(t => { if (t.audioUrl) URL.revokeObjectURL(t.audioUrl); });
+    takes = [];
+    activeTakeId = null;
+    elapsedBefore = 0;
+    startedAt = 0;
+    $("duration").textContent = "00:00";
+    $("surah").value = "";
+    $("ayah").value = "";
+    $("quranText").value = "";
+    $("review").value = "";
+    $("reviewer").value = "";
+    $("result").selectedIndex = 0;
+    $("pace").value = "تدوير";
+    $("maqam").value = "غير محدد";
+    $("riwaya").value = "حفص عن عاصم";
+    $("tariq").value = "الشاطبية";
+    document.querySelectorAll("#checklist input").forEach(cb => { cb.checked = false; });
+    $("player").pause();
+    $("player").removeAttribute("src");
+    $("player").classList.add("hidden");
+    $("markerBtn").disabled = true;
+    $("audioState").textContent = "جاهز";
+    $("sessionState").textContent = "جلسة جديدة";
+    updateStatsSummary();
+    renderTakes();
+    renderMarkers();
+    updateWordCount();
+    drawIdle();
+    setStatus("تمت تهيئة جلسة جديدة.");
+  }
+
+  $("importJsonBtn").addEventListener("click", () => $("importJsonInput").click());
+  $("importJsonInput").addEventListener("change", handleImportFile);
+  $("startBtn").addEventListener("click", start);
+  $("stopBtn").addEventListener("click", stop);
+  $("markerBtn").addEventListener("click", addMarker);
+  $("playBtn").addEventListener("click", () => $("player").play());
+  $("pauseBtn").addEventListener("click", () => $("player").pause());
+  $("resetSession").addEventListener("click", resetSession);
+
+  $("downloadAudio").addEventListener("click", () => {
+    const active = getActiveTake();
+    if (!active || !active.blob) return;
+    const ext = active.blob.type.includes("mp4") ? "m4a" : active.blob.type.includes("ogg") ? "ogg" : "webm";
+    const u = URL.createObjectURL(active.blob);
+    const a = document.createElement("a");
+    a.href = u;
+    a.download = `${active.title.replace(/\s+/g, "-")}-${Date.now()}.${ext}`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(u), 1500);
+  });
+
+  $("downloadSession").addEventListener("click", () => {
+    downloadFile("quran-session.json", JSON.stringify(getSessionData(), null, 2), "application/json;charset=utf-8");
+  });
+
+  $("downloadReport").addEventListener("click", () => {
+    const d = getSessionData();
+    const takeLines = d.takes.length
+      ? d.takes.flatMap(t => [
+          `• ${t.title} (المدة: ${t.duration})`,
+          ...(t.markers.length ? t.markers.map(m => `   - [${m.time}] ${m.label}`) : ["   - لا توجد علامات زمنية"])
+        ])
+      : ["لا توجد محاولات مسجلة"];
+
+    const lines = [
+      "تقرير جلسة التلاوة القرآنية",
+      "التاريخ: " + d.createdAt,
+      "السورة: " + d.surah,
+      "الآية/المقطع: " + d.ayah,
+      "الرواية: " + d.riwaya,
+      "الطريق: " + d.tariq,
+      "القراءة: " + d.pace,
+      "المقام المختار: " + d.maqam,
+      "عدد المحاولات: " + d.takes.length,
+      "خلاصة المراجعة: " + d.result,
+      "المراجع: " + d.reviewer,
+      "--- النص المرجعي ---",
+      d.referenceText,
+      "--- قائمة المراجعة ---",
+      ...d.checks.map(x => (x.checked ? "[✓] " : "[ ] ") + x.label),
+      "--- المحاولات والعلامات الزمنية ---",
+      ...takeLines,
+      "--- الملاحظات العامة ---",
+      d.review,
+      "تنبيه: هذا التقرير لا يمثل تصحيحاً آلياً أو إجازة قرآنية."
+    ];
+    downloadFile("quran-report.txt", lines.join("\n"), "text/plain;charset=utf-8");
+  });
+
+  $("clearText").addEventListener("click", () => {
+    $("quranText").value = "";
+    updateWordCount();
+    saveToStorage();
+  });
+
+  $("copyText").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText($("quranText").value);
+      setStatus("تم نسخ النص المرجعي.");
+    } catch (_) {
+      setStatus("تعذر النسخ التلقائي؛ حدد النص وانسخه يدوياً.");
+    }
+  });
+
+  $("quranText").addEventListener("input", () => {
+    updateWordCount();
+    saveToStorage();
+  });
+
+  $("riwaya").addEventListener("change", () => {
+    if ($("riwaya").value === "ورش عن نافع" && !$("tariq").value.trim()) {
+      $("tariq").value = "الأزرق";
+    } else if ($("riwaya").value === "حفص عن عاصم" && !$("tariq").value.trim()) {
+      $("tariq").value = "الشاطبية";
+    }
+    saveToStorage();
+  });
+
+  document.querySelectorAll("input, select, textarea").forEach(el => {
+    if (el.id !== "quranText" && el.id !== "importJsonInput") {
+      el.addEventListener("change", saveToStorage);
+      el.addEventListener("input", saveToStorage);
+    }
+  });
+
+  $("player").addEventListener("play", () => { $("audioState").textContent = "تشغيل"; });
+  $("player").addEventListener("pause", () => { $("audioState").textContent = "متوقف"; });
+
+  loadFromStorage();
+  updateWordCount();
+  updateStatsSummary();
+  renderTakes();
+  renderMarkers();
+  drawIdle();
+})();
+</script>
+</body>
+</html>
